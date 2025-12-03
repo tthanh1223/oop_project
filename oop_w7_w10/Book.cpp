@@ -18,6 +18,14 @@ public:
     float getPrice() {return price;}
     virtual string getType() = 0;
     virtual string getSpecial() = 0;
+    virtual void display() {
+        std::cout << std::left << std::setw(10) << getType() << " | "
+              << std::setw(24) << getName() << " | "
+              << std::setw(18) << getAuthor() << " | "
+              << std::setw(6) << getYear() << " | "
+              << std::setw(10) << std::fixed << setprecision(2) << getPrice() << " | "
+              << getSpecial() << std::endl;
+    }
 };
 
 class Fiction: public Book {
@@ -64,3 +72,27 @@ public:
         return getSeries();
     }
 };
+
+int main() {
+    int testID;
+    std::cin >> testID;
+    std::cout << "Test " << testID << ":" << std::endl;
+    
+    std::cout << std::left << std::setw(10) << "Type" << " | "
+              << std::setw(24) << "Name" << " | "
+              << std::setw(18) << "Author" << " | "
+              << std::setw(6) << "Year" << " | "
+              << std::setw(10) << "Price" << " | "
+              << "Special" << std::endl;
+    std::cout << std::string(100, '-') << std::endl;
+
+    Book* book;
+    book = new Fiction("To Kill a Mockingbird", "Harper Lee", 1960, 18.99, "Pulitzer Prize");
+    book->display();
+    book = new NonFiction("Sapiens", "Yuval Noah Harari", 2011, 22.50, "History");
+    book->display();
+    book = new Comic("Spider-Man", "Stan Lee", 1962, 12.75, "Superhero");
+    book->display();
+
+    return 0;
+}
