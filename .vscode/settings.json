@@ -10,7 +10,8 @@
         "stacktrace": "cpp",
         "regex": "cpp",
         "valarray": "cpp",
-        "new": "cpp"
+        "new": "cpp",
+        "xstring": "cpp"
     },
     "C_Cpp.errorSquiggles": "disabled"
 }
