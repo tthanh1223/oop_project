@@ -80,6 +80,7 @@ public:
 };
 
 class Parser {
+public:
     static Book* parseBook(string input){
         string type, name, author, year, price, special;
         stringstream ss(input);
